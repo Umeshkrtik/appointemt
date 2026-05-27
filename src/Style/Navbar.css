@@ -1,0 +1,470 @@
+/* ========================================
+   Navbar.css - RAJEEVA HEALTHCARE
+   Red Theme | Fully Responsive
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== NAVBAR BASE ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  padding: 0.6rem 2rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(192, 57, 43, 0.15);
+}
+
+/* ===== CONTAINER ===== */
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ===== LOGO BOX ===== */
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.logo-box:hover {
+  transform: scale(1.02);
+}
+
+/* Logo Image */
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  transition: all 0.3s;
+  filter: drop-shadow(0 4px 6px rgba(192, 57, 43, 0.2));
+}
+
+.logo-box:hover .logo {
+  transform: scale(1.05) rotate(2deg);
+  filter: drop-shadow(0 6px 12px rgba(192, 57, 43, 0.3));
+}
+
+.logo-box h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1e293b, #2d3a4b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.logo-box p {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #e74c3c;
+  letter-spacing: 0.8px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ===== NAVIGATION MENU (CENTERED) ===== */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e293b;
+  transition: all 0.25s;
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+/* Underline animation on hover */
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #e74c3c;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: #c0392b;
+}
+
+/* ===== DROPDOWN MENU ===== */
+.nav-menu .dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e293b;
+  padding: 0.5rem 0;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.dropdown-trigger::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #e74c3c;
+  transition: width 0.3s ease;
+}
+
+.dropdown:hover .dropdown-trigger::after {
+  width: 100%;
+}
+
+.dropdown-trigger:hover {
+  color: #c0392b;
+}
+
+.dropdown-icon {
+  font-size: 0.7rem;
+  transition: transform 0.25s;
+}
+
+.dropdown:hover .dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  min-width: 240px;
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
+  border-radius: 16px;
+  padding: 0.6rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: all 0.25s ease;
+  z-index: 100;
+  list-style: none;
+  border: 1px solid rgba(192, 57, 43, 0.1);
+}
+
+.dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 0.6rem 1.5rem;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.dropdown-menu li a::after {
+  display: none;
+}
+
+.dropdown-menu li a:hover {
+  background: #fef2f2;
+  color: #c0392b;
+  padding-left: 1.8rem;
+}
+
+/* ===== RIGHT ACTIONS ===== */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.circle-btn {
+  background: #f8fafc;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #1e293b;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.circle-btn:hover {
+  background: #fee2e2;
+  color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(192, 57, 43, 0.15);
+}
+
+.cart-btn {
+  position: relative;
+}
+
+.cart-btn span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e74c3c;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.lang-btn {
+  gap: 6px;
+  width: auto;
+  padding: 0 16px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  background: #f1f5f9;
+}
+
+.appointment-btn {
+  background: linear-gradient(95deg, #c0392b, #e74c3c);
+  color: white;
+  padding: 10px 26px;
+  border-radius: 40px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(192, 57, 43, 0.2);
+}
+
+.appointment-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(192, 57, 43, 0.35);
+  background: linear-gradient(95deg, #e74c3c, #c0392b);
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1100px) {
+  .nav-menu {
+    gap: 1.2rem;
+  }
+  .appointment-btn {
+    padding: 8px 18px;
+    font-size: 0.8rem;
+  }
+  .logo-box h2 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0.8rem 1.5rem;
+  }
+  .navbar.scrolled {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+  
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 85%;
+    max-width: 380px;
+    height: calc(100vh - 70px);
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    padding: 2rem 1.5rem;
+    transition: left 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    gap: 1.5rem;
+    margin: 0;
+    overflow-y: auto;
+    z-index: 999;
+    align-items: flex-start;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+    border-right: 1px solid rgba(192, 57, 43, 0.2);
+  }
+  
+  .nav-menu.open {
+    left: 0;
+  }
+  
+  .nav-menu a,
+  .dropdown-trigger {
+    font-size: 1rem;
+    width: 100%;
+  }
+  
+  .nav-menu a::after {
+    bottom: -2px;
+  }
+  
+  .dropdown {
+    width: 100%;
+  }
+  
+  .dropdown-trigger {
+    justify-content: space-between;
+  }
+  
+  .dropdown-menu {
+    position: static;
+    background: #fef2f2;
+    backdrop-filter: none;
+    box-shadow: none;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none;
+    border-radius: 12px;
+    width: 100%;
+    border: none;
+  }
+  
+  .dropdown-menu.show-mobile {
+    display: block;
+  }
+  
+  .dropdown-menu li a {
+    padding: 0.5rem 1.2rem;
+    text-align: left;
+    white-space: normal;
+  }
+  
+  .nav-actions {
+    gap: 0.5rem;
+  }
+  
+  .appointment-btn {
+    padding: 6px 14px;
+    font-size: 0.7rem;
+  }
+  
+  .logo {
+    width: 50px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar, .navbar.scrolled {
+    padding: 0.5rem 1rem;
+  }
+  
+  .logo-box h2 {
+    font-size: 1rem;
+  }
+  .logo-box p {
+    font-size: 0.55rem;
+  }
+  .logo {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .circle-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+  
+  .lang-btn {
+    padding: 0 10px;
+  }
+  
+  .appointment-btn {
+    display: none; /* Hide on very small screens */
+  }
+  
+  .nav-menu {
+    top: 60px;
+    height: calc(100vh - 60px);
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Optional scrollbar for mobile menu */
+.nav-menu::-webkit-scrollbar {
+  width: 4px;
+}
+.nav-menu::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.nav-menu::-webkit-scrollbar-thumb {
+  background: #fecaca;
+  border-radius: 4px;
+}

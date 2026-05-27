@@ -1,0 +1,307 @@
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.check-status-container {
+
+  width: 100%;
+  min-height: 100vh;
+
+  padding: 40px 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #f8fafc
+    );
+
+  font-family: "Poppins", sans-serif;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+}
+
+/* =========================================
+   TITLE
+========================================= */
+
+.check-status-container h2 {
+
+  font-size: 36px;
+
+  font-weight: 700;
+
+  color: #0f172a;
+
+  margin-bottom: 30px;
+
+}
+
+/* =========================================
+   SEARCH BOX
+========================================= */
+
+.search-box {
+
+  width: 100%;
+
+  max-width: 500px;
+
+  display: flex;
+
+  gap: 12px;
+
+  margin-bottom: 40px;
+
+}
+
+/* INPUT */
+
+.search-box input {
+
+  flex: 1;
+
+  padding: 14px 18px;
+
+  border: none;
+
+  outline: none;
+
+  border-radius: 14px;
+
+  font-size: 16px;
+
+  background: white;
+
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.08);
+
+}
+
+/* BUTTON */
+
+.search-box button {
+
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+
+  color: white;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+}
+
+.search-box button:hover {
+
+  transform: scale(1.05);
+
+}
+
+/* =========================================
+   APPOINTMENT CARD
+========================================= */
+
+.status-card {
+
+  width: 100%;
+
+  max-width: 450px;
+
+  background: white;
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  margin-bottom: 25px;
+
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.08);
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition: 0.3s ease;
+
+}
+
+/* HOVER */
+
+.status-card:hover {
+
+  transform:
+    translateY(-5px);
+
+  box-shadow:
+    0 14px 35px rgba(0,0,0,0.15);
+
+}
+
+/* TOP DESIGN */
+
+.status-card::before {
+
+  content: "";
+
+  position: absolute;
+
+  width: 120px;
+  height: 120px;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  border-radius: 50%;
+
+  top: -40px;
+  right: -40px;
+
+}
+
+/* =========================================
+   PATIENT NAME
+========================================= */
+
+.status-card h3 {
+
+  font-size: 24px;
+
+  color: #0f172a;
+
+  margin-bottom: 16px;
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+/* =========================================
+   DETAILS
+========================================= */
+
+.status-card p {
+
+  font-size: 15px;
+
+  color: #475569;
+
+  margin: 10px 0;
+
+  line-height: 1.6;
+
+  position: relative;
+
+  z-index: 2;
+
+}
+
+.status-card p strong {
+
+  color: #111827;
+
+}
+
+/* =========================================
+   STATUS BADGE
+========================================= */
+
+.status-badge {
+
+  display: inline-block;
+
+  margin-top: 14px;
+
+  padding: 8px 18px;
+
+  border-radius: 30px;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+}
+
+/* ACCEPTED */
+
+.accepted {
+
+  background: #dcfce7;
+
+  color: #15803d;
+
+}
+
+/* REJECTED */
+
+.rejected {
+
+  background: #fee2e2;
+
+  color: #dc2626;
+
+}
+
+/* PENDING */
+
+.pending {
+
+  background: #fef9c3;
+
+  color: #ca8a04;
+
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+  .check-status-container {
+
+    padding: 25px 15px;
+
+  }
+
+  .check-status-container h2 {
+
+    font-size: 28px;
+
+  }
+
+  .search-box {
+
+    flex-direction: column;
+
+  }
+
+  .search-box button {
+
+    width: 100%;
+
+  }
+
+}

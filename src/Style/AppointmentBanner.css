@@ -1,0 +1,72 @@
+.appointment-banner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #fff5f5 0%, #ffeaea 45%, #ffe3e3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TEXT */
+.banner-content h1 {
+  font-size: 52px;
+  font-weight: 800;
+  color: #8b0000; /* Dark Red */
+  margin-bottom: 18px;
+}
+
+.banner-content p {
+  font-size: 13px;
+  color: #8b0000;
+  font-weight: 600;
+}
+
+.banner-content p strong {
+  color: #ff3b3b; /* Highlight Red */
+}
+
+/* DOTS */
+.dot-pattern span {
+  background: #ff4d4d;
+}
+
+/* STETHOSCOPE */
+.stethoscope {
+  color: #c62828; /* Medical Red */
+}
+
+/* GREEN CORNER → NOW RED */
+.green-corner {
+  border-top: 10px solid #ff3b3b;
+  border-left: 10px solid #ff3b3b;
+}
+
+/* PLUS */
+.plus-green {
+  color: #ff3b3b;
+}
+
+.plus-white {
+  color: #ffffff;
+}
+
+/* NETWORK DESIGN */
+.network {
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle, #ff6b6b 4px, transparent 5px),
+    linear-gradient(35deg, transparent 45%, #ff9e9e 47%, transparent 50%),
+    linear-gradient(-35deg, transparent 45%, #ff9e9e 47%, transparent 50%);
+}
+
+/* RIGHT SHAPE */
+.appointment-banner::after {
+  border: 10px solid #ffffff;
+}
+
+/* LEFT PLUS */
+.appointment-banner::before {
+  color: #ffffff;
+}

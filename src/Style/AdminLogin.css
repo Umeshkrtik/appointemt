@@ -1,0 +1,190 @@
+/* 🔥 Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* 🏥 ADMIN BACKGROUND (HOSPITAL IMAGE) */
+.admin-container {
+  padding: 40px;
+  min-height: 100vh;
+
+  background: url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1600&q=80")
+    no-repeat center center/cover;
+
+  position: relative;
+}
+
+/* Dark overlay for readability */
+.admin-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+.admin-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🔥 Heading */
+.admin-container h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* 🔍 Search Box */
+.search-box {
+  padding: 12px;
+  width: 320px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  outline: none;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.search-box:focus {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 5px rgba(255, 77, 77, 0.3);
+}
+
+/* 📋 Table */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Table Head */
+.admin-table th {
+  background: #ff4d4d;
+  color: white;
+  padding: 14px;
+  text-align: left;
+  font-weight: 500;
+}
+
+/* Table Body */
+.admin-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+/* Hover Effect */
+.admin-table tr:hover {
+  background: #f9f9f9;
+}
+
+/* 🗑 Delete Button */
+.delete-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: #cc0000;
+}
+
+/* 🔐 LOGIN PAGE (GLASSMORPHISM) */
+.login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: url("https://images.unsplash.com/photo-1576765607924-3f7b8410a787?auto=format&fit=crop&w=1600&q=80")
+    no-repeat center center/cover;
+
+  position: relative;
+}
+
+/* Dark overlay */
+.login-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.login-box {
+  position: relative;
+  z-index: 1;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  padding: 40px;
+  border-radius: 14px;
+  width: 350px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Login Heading */
+.login-box h2 {
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Input Fields */
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  background: #ff4d4d;
+  color: white;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #cc0000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-container {
+    padding: 20px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .login-box {
+    width: 90%;
+  }
+}
